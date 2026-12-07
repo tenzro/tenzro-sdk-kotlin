@@ -1,16 +1,18 @@
 plugins {
-    kotlin("jvm") version "2.0.21"
-    kotlin("plugin.serialization") version "2.0.21"
+    kotlin("jvm") version "2.4.21"
+    kotlin("plugin.serialization") version "2.4.21"
     `maven-publish`
 }
 
 group = "network.tenzro"
-version = "0.1.0"
+version = "0.2.4"
 
 repositories { mavenCentral() }
 
 dependencies {
     api("com.squareup.okhttp3:okhttp:4.12.0")
+    // ML-DSA-65 for account signing: the maintained Bouncy Castle implementation, pinned.
+    api("org.bouncycastle:bcprov-jdk18on:1.87")
     api("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0")
     api("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
 
@@ -22,9 +24,11 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
-kotlin { jvmToolchain(17) }
+kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17) } }
 
 java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
     withSourcesJar()
 }
 

@@ -10,7 +10,7 @@ Not yet on Maven Central — install via JitPack or a git dependency until it is
 repositories { maven("https://jitpack.io") }
 dependencies { implementation("com.github.tenzro:tenzro-sdk-kotlin:main-SNAPSHOT") }
 ```
-Pin a commit hash or tag instead of `main-SNAPSHOT` for reproducible builds. `./gradlew publishToMavenLocal` plus `mavenLocal()` with `network.tenzro:tenzro-sdk-kotlin:0.1.0` also works.
+Pin a commit hash or tag instead of `main-SNAPSHOT` for reproducible builds. `./gradlew publishToMavenLocal` plus `mavenLocal()` with `network.tenzro:tenzro-sdk-kotlin:0.2.4` also works.
 
 ## Quickstart (Kotlin)
 
@@ -53,6 +53,12 @@ This ships as a plain JVM module, which also runs on Android (OkHttp, kotlinx.se
 ## Compatibility
 
 JUnit 5 tests pass against a live Tenzro node (chain id, status, balance/nonce/gas-price reads, typed errors, the Java facade). Android itself hasn't been exercised on a device; the signer implementation and a Compose sample both need one to build correctly. Not yet on Maven Central.
+
+## Account signing
+
+`AccountSigning` is the signature format Tenzro accounts sign with (ML-DSA-65 over the message representative for a protocol context, and the account address of a key). `SoftwareMlDsaSigner` makes an account key from a 32-byte seed with Bouncy Castle. The tests hold both to the shared signing vectors in `fixtures/signing/composite.txt`. Build and test with `./gradlew test` (JDK 17 or newer; the wrapper uses Gradle 9.2).
+
+Version 0.2.4.
 
 ## Links
 
